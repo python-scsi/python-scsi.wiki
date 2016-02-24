@@ -1,4 +1,4 @@
-### Release 1.0.0 - 2016-02-26
+### Release 1.0.0 - 2016-02-25
 
 In this version we have following packages
  - **Linux_sgio 1.0**
