@@ -1,4 +1,12 @@
 ### Roadmap to the next release
 
-- **removing Dependency between SCSICommand and SCSIDevice**
-  - this is basically a thing that is just ugly, we hide the execution of the cdb (what is done in the device) inside the command class. A Command should only provide the cdb and the marshall/unmarshall methods, then the command should be handled by the device.
+- **Removing Dependency between SCSICommand and SCSI / SCSIDevice**
+  - This is basically a thing that is just ugly, we hide the execution of the cdb (what is done in the device) inside the command class. A Command should only provide the cdb and the marshall/unmarshall methods, then the command should be handled by the device. Since the device is a property of the SCSI object we pass this to the Command, even more obscure.
+     - Remove SCSI object from SCSICommand 
+     - Move execution from SCSICommand to SCSI object and there with a explizit call to the SCSIDevice execute method
+     - SCSICommand only provides the command related properies and methods
+  - With these changes it should be possible to write code even without a SCSI instance created. In the end the SCSI class is just a nice little helper that takes care of the following steps 
+    - create a SCSIDevice
+    - create a SCSICommand
+    - pass the SCSICommand to the SCSIDevice.execute method
+    - call the marshall7unmarshall methods of the SCSICommand 
