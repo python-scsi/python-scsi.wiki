@@ -10,3 +10,6 @@
     - create a SCSICommand
     - pass the SCSICommand to the SCSIDevice.execute method
     - call the marshall7unmarshall methods of the SCSICommand 
+
+- **Adding a ContextManager to SCSIDevice**
+  - This is just a small addition to the SCSIDevice class but it enables the use of the with keyword. It also provides a teardown mechanism for closing the filedescriptor create in the init method. In the actual code we never close the file descriptor properly 
