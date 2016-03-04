@@ -13,3 +13,6 @@
 
 - **Adding a ContextManager to SCSIDevice**
   - This is just a small addition to the SCSIDevice class but it enables the use of the with keyword. It also provides a teardown mechanism for closing the filedescriptor create in the init method. In the actual code we never close the file descriptor properly 
+  - **info**
+    - In the branch refactor_device I added context manager logic 
+    - There is also a refactoring for SCSIDevice, I refactored the iscsi code into a seperate module and let the SCSI class figure out if we have a iscsi device or a parallel scsi device. The device classes have context manger logic too so it could be used outside the SCSI class still.
