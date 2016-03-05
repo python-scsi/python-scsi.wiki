@@ -16,3 +16,7 @@
   - **info**
     - In the branch refactor_device I added context manager logic 
     - There is also a refactoring for SCSIDevice, I refactored the iscsi code into a seperate module and let the SCSI class figure out if we have a iscsi device or a parallel scsi device. The device classes have context manger logic too so it could be used outside the SCSI class still.
+- **Making unmarshall_cdb, marshall_cdb and build_cdb a classmethod of SCSICommand**
+   - After a closer look we see that there is a DRY problem so we should refactor the methods as Baseclass methods
+   - One solution is to hold a _cdb_bits dict in SCSICommand and override it in the subclasses.
+   - For build_cdb method we can pass kwargs and build a cdb dict to pass to the marshall_cdb method
